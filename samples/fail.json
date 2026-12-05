@@ -1,0 +1,40 @@
+{
+  "tolerance": "0.000001",
+  "aave": {
+  "reserves": [
+    {"id":"r-round","ltv_bps":8000,"lt_bps":9525,"bonus_bps":10500,"protocol_fee_bps":1000,"rate":{"optimal_bps":8000,"base_bps":0,"slope1_bps":400,"slope2_bps":6000,"reserve_factor_bps":1000}},
+    {"id":"r-ltv","ltv_bps":8100,"lt_bps":8000,"bonus_bps":10500,"protocol_fee_bps":1000,"rate":{"optimal_bps":8000,"base_bps":0,"slope1_bps":400,"slope2_bps":6000,"reserve_factor_bps":1000}},
+    {"id":"r-zero","ltv_bps":0,"lt_bps":0,"bonus_bps":10500,"protocol_fee_bps":1000,"rate":{"optimal_bps":8000,"base_bps":0,"slope1_bps":400,"slope2_bps":6000,"reserve_factor_bps":1000}},
+    {"id":"r-opt","ltv_bps":7000,"lt_bps":8000,"bonus_bps":10500,"protocol_fee_bps":1000,"rate":{"optimal_bps":9950,"base_bps":0,"slope1_bps":400,"slope2_bps":6000,"reserve_factor_bps":1000}},
+    {"id":"r-slope","ltv_bps":7000,"lt_bps":8000,"bonus_bps":10500,"protocol_fee_bps":1000,"rate":{"optimal_bps":8000,"base_bps":0,"slope1_bps":7000,"slope2_bps":6000,"reserve_factor_bps":1000}},
+    {"id":"asset-a","ltv_bps":8000,"lt_bps":8250,"bonus_bps":10500,"protocol_fee_bps":1000,"rate":{"optimal_bps":8000,"base_bps":0,"slope1_bps":400,"slope2_bps":6000,"reserve_factor_bps":1000}},
+    {"id":"asset-b","ltv_bps":7000,"lt_bps":7800,"bonus_bps":10500,"protocol_fee_bps":1000,"rate":{"optimal_bps":8000,"base_bps":0,"slope1_bps":400,"slope2_bps":6000,"reserve_factor_bps":1000}},
+    {"id":"asset-d","ltv_bps":0,"lt_bps":1324,"bonus_bps":10500,"protocol_fee_bps":1000}
+  ],
+  "emode": [
+    {"id":"e-zero","ltv_bps":0,"lt_bps":9300,"bonus_bps":10100,"collateral":["asset-b"]},
+    {"id":"e-b","ltv_bps":9000,"lt_bps":9300,"bonus_bps":10100,"collateral":["asset-b"]}
+  ],
+  "positions": [
+    {"id":"bad-hf","collateral":[{"reserve":"asset-a","value":"10000"}],"debt":[{"reserve":"asset-b","value":"6000"}],"stated":{"health_factor":"1.4"}},
+    {"id":"unlisted","emode":"e-b","collateral":[{"reserve":"asset-a","value":"10000"}],"debt":[{"reserve":"asset-b","value":"9000"}],"stated":{"health_factor":"1.033333"}},
+    {"id":"dust","collateral":[{"reserve":"asset-d","value":"17000"}],"debt":[{"reserve":"asset-b","value":"2500"}],"liquidation":{"collateral_reserve":"asset-d","debt_reserve":"asset-b","debt_to_cover":"2000","collateral_balance":"10","collateral_price":"1700","debt_price":"1"}},
+    {"id":"bad-seized","collateral":[{"reserve":"asset-a","value":"17000"}],"debt":[{"reserve":"asset-b","value":"9000"}],"liquidation":{"collateral_reserve":"asset-a","debt_reserve":"asset-b","debt_to_cover":"4500","collateral_balance":"10","collateral_price":"1700","debt_price":"1","stated":{"seized":"4.4"}}},
+    {"id":"over-cover","collateral":[{"reserve":"asset-a","value":"17000"}],"debt":[{"reserve":"asset-b","value":"9000"}],"liquidation":{"collateral_reserve":"asset-a","debt_reserve":"asset-b","debt_to_cover":"5000","collateral_balance":"10","collateral_price":"1700","debt_price":"1"}}
+  ],
+  "markets": [
+    {"reserve":"asset-b","debt":"40","available":"60","unbacked":"0","stated":{"borrow_rate":"0.02","supply_rate":"0.0080"}}
+  ]
+  },
+  "comet": {
+    "store_front_price_factor": "1.2",
+    "rates": {"supply_kink":"0.8","supply_base":"0","supply_low":"0.0325","supply_high":"0.4","borrow_kink":"0.8","borrow_base":"0.015","borrow_low":"0.035","borrow_high":"0.25"},
+  "assets": [
+    {"id":"equal","borrow_cf":"0.90","liquidate_cf":"0.90","liquidation_factor":"0.95"},
+    {"id":"above-one","borrow_cf":"0.825","liquidate_cf":"1.01","liquidation_factor":"1.01"}
+  ],
+  "markets": [
+    {"id":"util-80","total_supply":"100","total_borrow":"80","stated":{"borrow_rate":"0.05","borrow_per_second":1363521000}}
+  ]
+  }
+}
