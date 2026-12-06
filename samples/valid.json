@@ -1,0 +1,36 @@
+{
+  "tolerance": "0.000001",
+  "aave": {
+  "reserves": [
+    {"id":"asset-a","ltv_bps":8000,"lt_bps":8250,"bonus_bps":10500,"protocol_fee_bps":1000,"rate":{"optimal_bps":8000,"base_bps":0,"slope1_bps":400,"slope2_bps":6000,"reserve_factor_bps":1000}},
+    {"id":"asset-b","ltv_bps":7000,"lt_bps":7800,"bonus_bps":10500,"protocol_fee_bps":1000,"rate":{"optimal_bps":8000,"base_bps":0,"slope1_bps":400,"slope2_bps":6000,"reserve_factor_bps":1000}},
+    {"id":"asset-c","ltv_bps":8000,"lt_bps":9524,"bonus_bps":10500,"protocol_fee_bps":1000}
+  ],
+  "emode": [
+    {"id":"stable","ltv_bps":9000,"lt_bps":9300,"bonus_bps":10100,"collateral":["asset-a"]}
+  ],
+  "positions": [
+    {"id":"plain","collateral":[{"reserve":"asset-a","value":"10000"}],"debt":[{"reserve":"asset-b","value":"6000"}],"stated":{"health_factor":"1.375"}},
+    {"id":"mixed","emode":"stable","collateral":[{"reserve":"asset-a","value":"10000"},{"reserve":"asset-b","value":"5000"}],"debt":[{"reserve":"asset-c","value":"9000"}],"stated":{"health_factor":"1.466667"}},
+    {"id":"no-debt","collateral":[{"reserve":"asset-a","value":"500"}],"debt":[],"stated":{"health_factor":"inf"}},
+    {"id":"underwater","collateral":[{"reserve":"asset-a","value":"17000"}],"debt":[{"reserve":"asset-b","value":"9000"},{"reserve":"asset-c","value":"9000"}],"liquidation":{"collateral_reserve":"asset-a","debt_reserve":"asset-b","debt_to_cover":"7000","collateral_balance":"10","collateral_price":"1700","debt_price":"1","stated":{"max_debt":"9000","debt_repaid":"7000","seized":"4.323529","protocol_fee":"0.020588","liquidator":"4.302941"}},"stated":{"health_factor":"0.779167"}}
+  ],
+  "markets": [
+    {"reserve":"asset-a","debt":"90","available":"10","unbacked":"0","stated":{"borrow_rate":"0.34","supply_rate":"0.2754"}},
+    {"reserve":"asset-b","debt":"40","available":"60","unbacked":"0","stated":{"borrow_rate":"0.02","supply_rate":"0.0072"}}
+  ]
+  },
+  "comet": {
+  "store_front_price_factor": "0.5",
+  "rates": {"supply_kink":"0.8","supply_base":"0","supply_low":"0.0325","supply_high":"0.4","borrow_kink":"0.8","borrow_base":"0.015","borrow_low":"0.035","borrow_high":"0.25"},
+  "assets": [
+    {"id":"asset-a","borrow_cf":"0.825","liquidate_cf":"0.895","liquidation_factor":"0.95"},
+    {"id":"asset-b","borrow_cf":"0.70","liquidate_cf":"0.75","liquidation_factor":"0.70"}
+  ],
+  "markets": [
+    {"id":"util-80","total_supply":"100","total_borrow":"80","stated":{"utilization":"0.8","borrow_rate":"0.043","supply_rate":"0.026","borrow_per_second":1363521055,"supply_per_second":824454591}},
+    {"id":"util-90","total_supply":"100","total_borrow":"90","stated":{"borrow_rate":"0.068","supply_rate":"0.066"}},
+    {"id":"util-40","total_supply":"100","total_borrow":"40","stated":{"borrow_rate":"0.029","supply_rate":"0.013"}}
+  ]
+  }
+}
